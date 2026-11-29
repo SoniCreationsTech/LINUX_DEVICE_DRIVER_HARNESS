@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pem
+*.key
+private/
+knowledge/datasheets/
+logs/
+artifacts/
+reports/
+kernel/
+build/
