@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "kernelforge-source": {
+      "command": "python3",
+      "args": ["-m", "harness.mcp_server"],
+      "env": {"KERNELFORGE_SOURCE_ROOT": "/absolute/path/to/trusted/kernel/source"}
+    }
+  }
+}

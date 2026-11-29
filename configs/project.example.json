@@ -1,0 +1,21 @@
+{
+  "kernel_source": null,
+  "kernel_commit": null,
+  "arch": null,
+  "config": null,
+  "hardware": null,
+  "required_gates": [
+    "requirements",
+    "source",
+    "design",
+    "build",
+    "static_analysis",
+    "tests",
+    "review"
+  ],
+  "publish": {
+    "owner": "TechDhabaInnovate",
+    "repository": "LINUX_DEVICE_DRIVER_AI",
+    "visibility": "private"
+  }
+}
