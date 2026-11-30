@@ -14,8 +14,9 @@
     "review"
   ],
   "publish": {
-    "owner": "TechDhabaInnovate",
-    "repository": "LINUX_DEVICE_DRIVER_AI",
-    "visibility": "private"
+    "owner": "SoniCreationsTech",
+    "repository": "LINUX_DEVICE_DRIVER_HARNESS",
+    "visibility": "public",
+    "authorized": false
   }
 }

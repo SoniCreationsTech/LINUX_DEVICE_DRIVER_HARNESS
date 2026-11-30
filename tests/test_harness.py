@@ -52,7 +52,7 @@ class GateTests(unittest.TestCase):
                     'target_commit': 'a' * 40, 'candidate_commit': 'b' * 40}
             manifest = {'target_commit': 'a' * 40, 'candidate_commit': 'b' * 40,
                         'gates': {gate: dict(item) for gate in GATES}}
-            self.assertEqual(verify(manifest, root)['status'], 'PASS')
+            self.assertEqual(verify(manifest, root)['status'], 'BLOCKED')
             manifest['gates']['review']['candidate_commit'] = 'c' * 40
             self.assertEqual(verify(manifest, root)['gates']['review'], 'BLOCKED')
             (root / 'evidence.txt').write_text('modified')
@@ -74,30 +74,22 @@ class GateTests(unittest.TestCase):
 class BuildTests(unittest.TestCase):
     def test_bad_headers(self):
         with TemporaryDirectory() as tmp:
-            with self.assertRaises(ValueError):
-                build(Path(tmp), Path(tmp) / 'out')
+            root=Path(tmp); r=build(root/'missing',root/'out')
+            self.assertEqual(r['status'],'BLOCKED')
+            self.assertTrue((root/'out'/r['run_id']/'build.json').is_file())
 
-    @patch('harness.build.subprocess.run')
-    def test_failure_removes_stale_artifact(self, run):
+    def test_failure_preserves_history(self):
         with TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / 'Makefile').touch()
-            out = root / 'out'
-            out.mkdir()
-            (out / 'kf_echo.ko').touch()
-            run.return_value = subprocess.CompletedProcess([], 2, '', 'error')
-            self.assertEqual(build(root, out)['status'], 'FAIL')
-            self.assertFalse((out / 'kf_echo.ko').exists())
-            self.assertEqual((out / 'build.log').read_text(), 'error')
+            root=Path(tmp);out=root/'out';old=out/'previous';old.mkdir(parents=True)
+            (old/'kf_echo.ko').write_bytes(b'old')
+            r=build(root/'missing',out)
+            self.assertEqual(r['status'],'BLOCKED')
+            self.assertFalse((out/r['run_id']/'kf_echo.ko').exists())
+            self.assertEqual((old/'kf_echo.ko').read_bytes(),b'old')
 
-    @patch('harness.build.subprocess.run')
-    def test_timeout(self, run):
+    def test_timeout_validation(self):
         with TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / 'Makefile').touch()
-            run.side_effect = subprocess.TimeoutExpired(['make'], 1, output=b'partial')
-            self.assertEqual(build(root, root / 'out')['exit_code'], 124)
-
+            with self.assertRaises(ValueError): build(Path(tmp),Path(tmp)/'out',0)
 
 class ScanTests(unittest.TestCase):
     def test_credential_pattern(self):

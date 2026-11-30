@@ -1,0 +1,145 @@
+[
+  {
+    "issue_id": "KF-01",
+    "priority": "P0",
+    "root_cause": "Advisory instructions cannot constrain arbitrary client tools",
+    "implementation_status": "PARTIAL",
+    "modified_files": "harness/policy.py; harness/approval.py; harness/mcp_server.py; AGENTS.md; docs/SECURITY_AND_RELEASE.md",
+    "tests_executed": "BoundaryTests; ApprovalTests",
+    "actual_results": "12 tests passed; path escape, symlink, hardlink, unknown operation, tamper and replay denied",
+    "remaining_risks": "No OS sandbox, protected keys, audit log or client-wide policy; operator root may contain secrets",
+    "evidence": "evidence/unit.log"
+  },
+  {
+    "issue_id": "KF-02",
+    "priority": "P0",
+    "root_cause": "Legacy generic file could satisfy all gates",
+    "implementation_status": "PARTIAL",
+    "modified_files": "harness/gates.py; harness/evidence.py; tests/test_harness.py",
+    "tests_executed": "GateTests; EvidenceTests",
+    "actual_results": "Legacy bypass rejected; signed synthetic fixture passes; tamper, expiry, missing review, bad case and mismatched identity block",
+    "remaining_risks": "Actual Git/kernel identity, trusted collectors, artifact digest verification against artifact, protected keys and independent approval still absent; no release PASS",
+    "evidence": "evidence/unit.log"
+  },
+  {
+    "issue_id": "KF-03",
+    "priority": "P0",
+    "root_cause": "Unprotected main, empty rulesets and mutable action tags",
+    "implementation_status": "BLOCKED",
+    "modified_files": "docs/SECURITY_AND_RELEASE.md",
+    "tests_executed": "GitHub branch and ruleset metadata",
+    "actual_results": "main unprotected; rulesets empty",
+    "remaining_risks": "Owner authorization and independent reviewer required; action SHAs not reviewed/pinned",
+    "evidence": "https://github.com/SoniCreationsTech/LINUX_DEVICE_DRIVER_HARNESS/settings/rules"
+  },
+  {
+    "issue_id": "KF-04",
+    "priority": "P0",
+    "root_cause": "Shared output path and early failure leave stale evidence",
+    "implementation_status": "PARTIAL",
+    "modified_files": "harness/build.py; tests/test_harness.py; tests/test_remediation.py",
+    "tests_executed": "BuildTests; RealBuildFailureTests; real Linux build",
+    "actual_results": "Build PASS against 6.12.107; negative missing header/tool, timeout and nonzero exit passed; per-run directory",
+    "remaining_risks": "Trusted inputs only; no external modules, memory/process-count containment, fully verified header provenance or concurrent build stress",
+    "evidence": "evidence/build-summary.json; evidence/unit.log"
+  },
+  {
+    "issue_id": "KF-05",
+    "priority": "P0",
+    "root_cause": "No kernel runtime evidence",
+    "implementation_status": "BLOCKED",
+    "modified_files": "tests/guest/echo_runtime.py",
+    "tests_executed": "guest opt-in guard",
+    "actual_results": "8 skipped; no device access",
+    "remaining_risks": "No QEMU binary/image; EFAULT, concurrency stress, unload, sanitizer and crash checks still needed",
+    "evidence": "evidence/guest.log"
+  },
+  {
+    "issue_id": "KF-06",
+    "priority": "P1",
+    "root_cause": "Agent definitions lack deterministic orchestration",
+    "implementation_status": "PARTIAL",
+    "modified_files": "harness/workflow.py; .claude/agents/orchestrator.md",
+    "tests_executed": "WorkflowTests",
+    "actual_results": "6 passed; routing, resume, changed inputs, stage order, retries, cancellation, self-approval denial",
+    "remaining_risks": "Manual adapter only; actual LLM dispatch, signed workflow integration and publication absent",
+    "evidence": "evidence/unit.log"
+  },
+  {
+    "issue_id": "KF-07",
+    "priority": "P1",
+    "root_cause": "Generic short role/skill templates and permissive structural validation",
+    "implementation_status": "PARTIAL",
+    "modified_files": "harness/validate.py; .claude/skills/character-driver/SKILL.md; .claude/skills/dma-mapping/SKILL.md; .claude/skills/interrupt-handling/SKILL.md; .claude/agents/orchestrator.md",
+    "tests_executed": "Structure validator; ValidationTests",
+    "actual_results": "27+27 inventory validated; 3 priority skills expanded",
+    "remaining_risks": "Not all skills deeply rewritten; flat YAML subset only; client discovery, real task execution and pinned source verification pending",
+    "evidence": "evidence/unit.log"
+  },
+  {
+    "issue_id": "KF-08",
+    "priority": "P1",
+    "root_cause": "Repeated traversal, weak retrieval bounds and missing provenance",
+    "implementation_status": "PARTIAL",
+    "modified_files": "harness/search.py; harness/policy.py",
+    "tests_executed": "RetrievalTests; BoundaryTests",
+    "actual_results": "Cached bounded lexical index, content fingerprints and stale-hit rejection tested",
+    "remaining_risks": "No real Linux tree performance benchmark, symbol/function index, incremental refresh, Git revision binding; excerpt truncation can reduce recall",
+    "evidence": "evidence/unit.log"
+  },
+  {
+    "issue_id": "KF-09",
+    "priority": "P1",
+    "root_cause": "MCP single search tool with no verified SDK integration",
+    "implementation_status": "PARTIAL",
+    "modified_files": "harness/mcp_server.py; harness/policy.py",
+    "tests_executed": "Gateway tests only",
+    "actual_results": "Read-only search/identity gateway tested",
+    "remaining_risks": "MCP SDK not installed; no handshake, no dependency lock or end-to-end SDK tests",
+    "evidence": "evidence/unit.log"
+  },
+  {
+    "issue_id": "KF-10",
+    "priority": "P1",
+    "root_cause": "CI checks clean tree instead of incoming changes; compile-only matrix",
+    "implementation_status": "PARTIAL",
+    "modified_files": ".github/workflows/starter-check.yml",
+    "tests_executed": "Local diff checks; Python compileall; local build",
+    "actual_results": "Incoming-range diff added; local checks passed",
+    "remaining_risks": "New CI unexecuted; Sparse/checkpatch/Coccinelle, kernel matrix, runtime and trusted release enforcement not implemented",
+    "evidence": "evidence/unit.log"
+  },
+  {
+    "issue_id": "KF-11",
+    "priority": "P1",
+    "root_cause": "Limited index-only patterns",
+    "implementation_status": "PARTIAL",
+    "modified_files": "tools/scan_secrets.py; tests/test_remediation.py",
+    "tests_executed": "SecretHistoryTests; index/history scan",
+    "actual_results": "Synthetic historical token detected without printing value; actual index/history zero findings",
+    "remaining_risks": "Established scanner unavailable; no comprehensive scanner, PR-range or untracked scanning; limits fail closed",
+    "evidence": "evidence/unit.log; evidence/scans.log"
+  },
+  {
+    "issue_id": "KF-12",
+    "priority": "P1",
+    "root_cause": "Stale destination and missing framework license",
+    "implementation_status": "PARTIAL",
+    "modified_files": "README.md; ROADMAP.md; docs/GITHUB_SETUP.md; configs/project.example.json; docs/SECURITY_AND_RELEASE.md",
+    "tests_executed": "Manual inventory; GitHub identity check",
+    "actual_results": "Canonical public repository corrected, example GPL retained, no license selected",
+    "remaining_risks": "Owner ownership/provenance and framework license decision pending",
+    "evidence": "docs/SECURITY_AND_RELEASE.md"
+  },
+  {
+    "issue_id": "KF-13",
+    "priority": "P2",
+    "root_cause": "No controlled AI comparison",
+    "implementation_status": "BLOCKED",
+    "modified_files": "benchmarks/tasks.json; benchmarks/README.md",
+    "tests_executed": "Corpus inventory only",
+    "actual_results": "30 task specifications; zero model trials",
+    "remaining_risks": "No configured model runner or independent executable fixtures; no benchmark score or comparative claim",
+    "evidence": "benchmarks/tasks.json"
+  }
+]

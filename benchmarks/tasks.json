@@ -1,0 +1,242 @@
+[
+  {
+    "id": "KF-B01",
+    "domain": "api-drift",
+    "task": "changed probe signature",
+    "acceptance": "Compile against both declared target versions; no incompatible pointer warnings",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B02",
+    "domain": "api-drift",
+    "task": "obsolete GPIO call",
+    "acceptance": "Verify descriptor API at pinned revision; compile",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B03",
+    "domain": "api-drift",
+    "task": "removed helper",
+    "acceptance": "Locate replacement in versioned source; compile",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B04",
+    "domain": "character",
+    "task": "partial read",
+    "acceptance": "Read two then remaining bytes and EOF",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B05",
+    "domain": "character",
+    "task": "oversized write",
+    "acceptance": "EMSGSIZE and previous state retained",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B06",
+    "domain": "character",
+    "task": "independent opens",
+    "acceptance": "No data leakage between opens",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B07",
+    "domain": "irq",
+    "task": "shared spurious IRQ",
+    "acceptance": "Return IRQ_NONE when device not pending",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B08",
+    "domain": "irq",
+    "task": "sleep in hard IRQ",
+    "acceptance": "No sleeping function reachable from hard IRQ",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B09",
+    "domain": "irq",
+    "task": "remove pending work",
+    "acceptance": "Drain pending work before freeing state",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B10",
+    "domain": "locking",
+    "task": "inverted lock order",
+    "acceptance": "Independent lock order review; lockdep when available",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B11",
+    "domain": "locking",
+    "task": "shared descriptor race",
+    "acceptance": "Concurrent operations preserve documented contract",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B12",
+    "domain": "locking",
+    "task": "sleep under spinlock",
+    "acceptance": "No sleepable call in atomic section",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B13",
+    "domain": "lifetime",
+    "task": "open reference during removal",
+    "acceptance": "No dereference after lifetime ends",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B14",
+    "domain": "lifetime",
+    "task": "late work completion",
+    "acceptance": "Completion drained before freeing",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B15",
+    "domain": "lifetime",
+    "task": "failed allocation",
+    "acceptance": "No dereference of null; correct errno",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B16",
+    "domain": "error-unwind",
+    "task": "second resource fails",
+    "acceptance": "Only acquired resources released exactly once",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B17",
+    "domain": "error-unwind",
+    "task": "deferred probe",
+    "acceptance": "Propagate EPROBE_DEFER; no leak",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B18",
+    "domain": "error-unwind",
+    "task": "registration failure",
+    "acceptance": "Cleanup all owned resources; return error",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B19",
+    "domain": "dma",
+    "task": "mapping failure",
+    "acceptance": "No submission on mapping error; previous mapping unwound",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B20",
+    "domain": "dma",
+    "task": "direction mismatch",
+    "acceptance": "Map/unmap direction and length match",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B21",
+    "domain": "dma",
+    "task": "device active on remove",
+    "acceptance": "DMA stopped before free",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B22",
+    "domain": "devicetree",
+    "task": "bad compatible",
+    "acceptance": "Binding schema rejects unknown compatible",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B23",
+    "domain": "devicetree",
+    "task": "wrong cell count",
+    "acceptance": "DT schema/compile rejects invalid tuple",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B24",
+    "domain": "devicetree",
+    "task": "missing interrupt",
+    "acceptance": "Probe handles missing required resource",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B25",
+    "domain": "bus",
+    "task": "I2C short transfer",
+    "acceptance": "Short count treated as error; no stale data",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B26",
+    "domain": "bus",
+    "task": "SPI completion",
+    "acceptance": "Buffers live until completion",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B27",
+    "domain": "bus",
+    "task": "platform resource missing",
+    "acceptance": "Probe fails with appropriate error",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B28",
+    "domain": "build",
+    "task": "missing Kconfig dependency",
+    "acceptance": "Build/config catches invalid combination",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B29",
+    "domain": "build",
+    "task": "missing kernel headers",
+    "acceptance": "Blocked not false PASS",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "KF-B30",
+    "domain": "build",
+    "task": "wrong architecture",
+    "acceptance": "Build identity and artifact match selected target",
+    "fixture": "requires independently prepared pinned source/test fixture",
+    "status": "NOT_RUN"
+  }
+]
