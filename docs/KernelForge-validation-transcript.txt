@@ -1,0 +1,69 @@
+KernelForge AI — local validation transcript
+30452f902924654c1f7b68ad4bc05e2c9d8e0686
+e47801430c756d47b6b13e3781a572f5d9c007e6
+PASS: starter structure checks (not kernel validation)
+test_bad_headers (test_harness.BuildTests.test_bad_headers) ... ok
+test_failure_removes_stale_artifact (test_harness.BuildTests.test_failure_removes_stale_artifact) ... ok
+test_timeout (test_harness.BuildTests.test_timeout) ... ok
+test_evidence_integrity_and_commit_binding (test_harness.GateTests.test_evidence_integrity_and_commit_binding) ... ok
+test_invalid_commit (test_harness.GateTests.test_invalid_commit) ... ok
+test_missing_gates_block (test_harness.GateTests.test_missing_gates_block) ... ok
+test_path_escape (test_harness.GateTests.test_path_escape) ... ok
+test_bad_limit (test_harness.RetrievalTests.test_bad_limit) ... ok
+test_citations_and_ranking (test_harness.RetrievalTests.test_citations_and_ranking) ... ok
+test_symlink_and_large_file (test_harness.RetrievalTests.test_symlink_and_large_file) ... ok
+test_credential_pattern (test_harness.ScanTests.test_credential_pattern) ... ok
+test_missing (test_validate.ValidationTests.test_missing) ... ok
+test_starter (test_validate.ValidationTests.test_starter) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.022s
+
+OK
+0 candidate findings (limited pattern scan)
+--- build evidence ---
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "headers": "/usr/src/linux-headers-6.12.107+deb13-amd64",
+  "command": [
+    "make",
+    "-C",
+    "/usr/src/linux-headers-6.12.107+deb13-amd64",
+    "M=/tmp/kf-build-s0yvja56",
+    "W=1",
+    "modules"
+  ],
+  "runtime": "NOT_RUN",
+  "hardware": "NOT_RUN"
+}
+make: Entering directory '/usr/src/linux-headers-6.12.107+deb13-amd64'
+  CC [M]  /tmp/kf-build-s0yvja56/kf_echo.o
+  MODPOST /tmp/kf-build-s0yvja56/Module.symvers
+  CC [M]  /tmp/kf-build-s0yvja56/kf_echo.mod.o
+  CC [M]  /tmp/kf-build-s0yvja56/.module-common.o
+  LD [M]  /tmp/kf-build-s0yvja56/kf_echo.ko
+  BTF [M] /tmp/kf-build-s0yvja56/kf_echo.ko
+make: Leaving directory '/usr/src/linux-headers-6.12.107+deb13-amd64'
+--- source search ---
+[
+  {
+    "path": "char_device/README.md",
+    "start_line": 1,
+    "end_line": 7,
+    "score": 1,
+    "text": "# Bounded character-device echo example\n\nThe misc device exposes `/dev/kf_echo` with mode 0600. Each open file description owns a separate 256-byte buffer and read cursor. Writes replace its contents and rewind the internal cursor; reads consume it until EOF. Oversized writes fail with EMSGSIZE. A mutex protects the buffer and cursor, including shared-descriptor use; user copies can sleep. `stream_open` disables seeking and positional I/O. No hardware, IRQ or DMA is involved.\n\nBuild from the repository root with `python3 -m harness.build --headers /path/to/prepared/kernel/headers`. Do not load this module on a production or host system. Runtime testing requires an explicitly authorized disposable Linux VM using the exact matching kernel and headers. After loading in that VM, open once using `os.open('/dev/kf_echo', os.O_RDWR)`, write `b'hello'`, read five bytes, verify EOF, test oversized writes and independent opens, then close and unload. This procedure has not been executed by the build harness.\n\nThis example C file is GPL-2.0-only; see COPYING. The framework-wide license is not selected."
+  },
+  {
+    "path": "char_device/kf_echo.c",
+    "start_line": 1,
+    "end_line": 12,
+    "score": 1,
+    "text": "// SPDX-License-Identifier: GPL-2.0-only\n/* Per-open bounded echo buffer. No hardware access or privileged commands. */\n#include <linux/fs.h>\n#include <linux/miscdevice.h>\n#include <linux/module.h>\n#include <linux/mutex.h>\n#include <linux/slab.h>\n#include <linux/uaccess.h>\n\n#define KF_CAPACITY 256\nstruct kf_buffer {\n\tstruct mutex lock;"
+  }
+]
+--- evidence gate demo (synthetic, not release proof) ---
+Complete synthetic manifest: PASS
+After tampering: BLOCKED
+--- MCP availability ---
+MCP SDK installed: False
