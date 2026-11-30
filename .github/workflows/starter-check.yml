@@ -9,10 +9,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - run: python3 harness/validate.py
       - run: python3 -m unittest discover -s tests -v
       - run: python3 tools/scan_secrets.py
-      - run: git diff --check HEAD
+      - name: Check incoming whitespace
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE" ] && ! printf '%s' "$BASE" | grep -Eq '^0+$'; then
+            git diff --check "$BASE" HEAD
+          else
+            git diff-tree --root --check HEAD
+          fi
       - name: Build against Ubuntu generic kernel headers
         run: |
           sudo apt-get update
@@ -26,3 +35,4 @@ jobs:
           name: echo-build-evidence
           path: artifacts/echo/
           if-no-files-found: ignore
+          retention-days: 7
